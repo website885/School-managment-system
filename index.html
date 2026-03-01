@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="app_title">School Management System</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap"
+        rel="stylesheet">
+    <!-- Ionicons for Modern Icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <!-- PDF Generator -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Login Section -->
+    <section id="login-section" class="fade-in">
+        <div class="login-card">
+            <h2 data-i18n="login_title">Admin Login</h2>
+            <form id="login-form">
+                <div class="form-group" style="text-align: start; margin-bottom: 15px;">
+                    <label data-i18n="username" style="display: block; margin-bottom: 5px;">Username</label>
+                    <input type="text" id="username" placeholder="Username" data-i18n="username" required>
+                </div>
+                <div class="form-group" style="text-align: start; margin-bottom: 15px;">
+                    <label data-i18n="password" style="display: block; margin-bottom: 5px;">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" placeholder="Password" data-i18n="password" required
+                            style="margin-bottom: 0;">
+                        <ion-icon name="eye-outline" id="toggle-password" class="password-icon"></ion-icon>
+                    </div>
+                </div>
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 0.9rem;">
+                    <label style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                        <input type="checkbox" id="remember-me" style="width: auto; margin: 0; cursor: pointer;">
+                        <span data-i18n="remember_me">Remember Me</span>
+                    </label>
+                    <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 5px;">
+                        <a href="#" id="forgot-username-link" style="color: var(--primary-blue); font-weight: 500;"
+                            data-i18n="forgot_username">Forgot Username?</a>
+                        <a href="#" id="forgot-password-link" style="color: var(--primary-blue); font-weight: 500;"
+                            data-i18n="forgot_password">Forgot Password?</a>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary" data-i18n="login_btn">Login</button>
+            </form>
+            <div class="lang-toggle" style="margin-top:20px; justify-content:center;">
+                <button type="button" class="lang-btn active" data-lang="en">EN</button>
+                <button type="button" class="lang-btn" data-lang="ur">اردو</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <div id="dashboard-section" class="dashboard-wrapper hidden fade-in">
+
+        <!-- Sidebar -->
+        <aside class="sidebar no-print">
+            <div class="sidebar-header">
+                <ion-icon name="school" style="font-size:40px; color:var(--primary-blue);"></ion-icon>
+                <h3 data-i18n="app_title" style="font-size: 1.1rem; margin-top:10px;">School Management</h3>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" data-target="dashboard_home" class="active"><ion-icon name="grid-outline"></ion-icon>
+                        <span data-i18n="dashboard">Dashboard</span></a></li>
+                <li><a href="#" data-target="student_manage"><ion-icon name="people-outline"></ion-icon> <span
+                            data-i18n="student_manage">Student Mgmt</span></a></li>
+                <li><a href="#" data-target="id_card"><ion-icon name="id-card-outline"></ion-icon> <span
+                            data-i18n="id_card">ID Card</span></a></li>
+                <li><a href="#" data-target="leaving_cert"><ion-icon name="document-text-outline"></ion-icon> <span
+                            data-i18n="leaving_cert">Leaving Cert</span></a></li>
+                <li><a href="#" data-target="student_att"><ion-icon name="calendar-outline"></ion-icon> <span
+                            data-i18n="student_att">Student Att.</span></a></li>
+                <li><a href="#" data-target="teacher_att"><ion-icon name="time-outline"></ion-icon> <span
+                            data-i18n="teacher_att">Teacher Att.</span></a></li>
+                <li><a href="#" data-target="result_manage"><ion-icon name="bar-chart-outline"></ion-icon> <span
+                            data-i18n="result_manage">Results</span></a></li>
+                <li><a href="#" data-target="teacher_manage"><ion-icon name="briefcase-outline"></ion-icon> <span
+                            data-i18n="teacher_manage">Teachers</span></a></li>
+                <li><a href="#" data-target="document_record"><ion-icon name="folder-open-outline"></ion-icon> <span
+                            data-i18n="document_record">Documents</span></a></li>
+                <li><a href="#" data-target="reports"><ion-icon name="pie-chart-outline"></ion-icon> <span
+                            data-i18n="reports">Reports</span></a></li>
+                <li><a href="#" data-target="backup_system"><ion-icon name="cloud-download-outline"></ion-icon> <span
+                            data-i18n="backup_system">Backup</span></a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="top-header no-print">
+                <div style="display:flex; align-items:center; gap:15px;">
+                    <ion-icon name="menu-outline" style="font-size:24px; cursor:pointer;" id="menu-toggle"></ion-icon>
+                    <h2 data-i18n="welcome">Welcome, Admin</h2>
+                </div>
+                <div class="header-right">
+                    <div class="lang-toggle">
+                        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+                        <button type="button" class="lang-btn" data-lang="ur">اردو</button>
+                    </div>
+                    <button id="logout-btn" class="btn-danger" data-i18n="logout">Logout</button>
+                </div>
+            </header>
+
+            <!-- Sections Container -->
+            <main class="section-content">
+
+                <!-- Home -->
+                <section id="dashboard_home" class="view-section fade-in">
+                    <h2 data-i18n="overview">System Overview</h2>
+                    <div class="stats-grid" style="margin-top:20px;">
+                        <div class="stat-card">
+                            <h3 id="stat-students">120</h3>
+                            <p data-i18n="total_students">Total Students</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="stat-teachers">15</h3>
+                            <p data-i18n="total_teachers">Total Teachers</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="stat-present">115</h3>
+                            <p data-i18n="present_today">Present Today</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Student Management -->
+                <section id="student_manage" class="view-section hidden fade-in">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 data-i18n="student_manage">Student Management</h2>
+                            <button class="btn-primary" id="btn-add-student" style="width:auto;"><ion-icon
+                                    name="add"></ion-icon> <span data-i18n="add_student">Add Student</span></button>
+                        </div>
+
+                        <div id="student-form-container" class="hidden"
+                            style="margin-bottom:20px; padding:15px; border:1px solid var(--border-color); border-radius:8px;">
+                            <form id="student-form" class="form-grid">
+                                <input type="hidden" id="student_id">
+                                <div class="form-group">
+                                    <label data-i18n="student_name">Name</label>
+                                    <input type="text" id="s_name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label data-i18n="father_name">Father's Name</label>
+                                    <input type="text" id="s_father" required>
+                                </div>
+                                <div class="form-group">
+                                    <label data-i18n="b_form">B-Form / CNIC</label>
+                                    <input type="text" id="s_bform" required>
+                                </div>
+                                <div class="form-group">
+                                    <label data-i18n="class_name">Class</label>
+                                    <select id="s_class" required>
+                                        <option value="ECE">ECE</option>
+                                        <option value="Kachi">Kachi</option>
+                                        <option value="1">Class 1</option>
+                                        <option value="2">Class 2</option>
+                                        <option value="3">Class 3</option>
+                                        <option value="4">Class 4</option>
+                                        <option value="5">Class 5</option>
+                                        <option value="6">Class 6</option>
+                                        <option value="7">Class 7</option>
+                                        <option value="8">Class 8</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label data-i18n="roll_number">Roll Number</label>
+                                    <input type="text" id="s_roll" required>
+                                </div>
+                                <div class="form-group">
+                                    <label data-i18n="contact_number">Contact</label>
+                                    <input type="text" id="s_contact" required>
+                                </div>
+                                <div class="btn-group" style="grid-column: 1 / -1;">
+                                    <button type="button" class="btn-secondary" id="btn-cancel-student"
+                                        data-i18n="cancel">Cancel</button>
+                                    <button type="submit" class="btn-primary" style="width:auto;"
+                                        data-i18n="save">Save</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="table-responsive">
+                            <input type="text" id="search-student" placeholder="Search..."
+                                style="margin-bottom:10px; padding:8px; border-radius:4px; border:1px solid #ccc; width:200px;"
+                                data-i18n="search">
+                            <table id="students-table">
+                                <thead>
+                                    <tr>
+                                        <th data-i18n="roll_number">Roll No</th>
+                                        <th data-i18n="student_name">Name</th>
+                                        <th data-i18n="father_name">Father's Name</th>
+                                        <th data-i18n="class_name">Class</th>
+                                        <th data-i18n="contact_number">Contact</th>
+                                        <th data-i18n="actions">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ID Card -->
+                <section id="id_card" class="view-section hidden fade-in">
+                    <div class="card no-print">
+                        <div class="card-header">
+                            <h2 data-i18n="id_card">ID Card Generator</h2>
+                        </div>
+                        <div class="form-group" style="max-width:300px;">
+                            <label>Select Student</label>
+                            <select id="id_student_select"></select>
+                        </div>
+                        <div class="btn-group" style="justify-content:flex-start;">
+                            <button id="btn-generate-id" class="btn-primary" style="width:auto;"
+                                data-i18n="generate_card">Generate ID Card</button>
+                            <button id="btn-print-id" class="btn-secondary" data-i18n="print">Print</button>
+                            <button id="btn-pdf-id" class="btn-secondary" data-i18n="download_pdf">PDF</button>
+                        </div>
+                    </div>
+
+                    <div class="print-container hidden" id="id-card-view">
+                        <div class="id-card" id="printable-id">
+                            <img src="https://via.placeholder.com/60?text=Logo" alt="School Logo"
+                                style="width:60px; border-radius:50%;">
+                            <h3 data-i18n="school_name">Excel Public School</h3>
+                            <hr style="margin:10px 0; border:1px solid var(--light-blue);">
+                            <img src="https://via.placeholder.com/100?text=Photo" class="id-photo" alt="Student">
+                            <h3 id="id-name" style="margin-top:10px;">Name</h3>
+                            <p style="font-size:0.9rem; color:var(--text-muted);" id="id-class-roll">Class: 1 | Roll:
+                                101</p>
+                            <div style="text-align:left; font-size:0.8rem; margin-top:10px;" id="id-details">
+                                <p><strong>Father:</strong> <span id="id-father">XYZ</span></p>
+                                <p><strong>Valid:</strong> 2026-12-31</p>
+                            </div>
+                            <div style="margin-top:15px; border-top:1px dashed #ccc; padding-top:10px;">
+                                <p style="font-size:0.8rem; font-style:italic;" data-i18n="principal_sign">Principal
+                                    Signature</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Leaving Certificate -->
+                <section id="leaving_cert" class="view-section hidden fade-in">
+                    <div class="card no-print">
+                        <div class="card-header">
+                            <h2 data-i18n="leaving_cert">Leaving Certificate</h2>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Select Student</label>
+                                <select id="cert_student_select"></select>
+                            </div>
+                            <div class="form-group">
+                                <label data-i18n="reason">Reason for Leaving</label>
+                                <input type="text" id="cert_reason" value="Completed">
+                            </div>
+                            <div class="form-group">
+                                <label data-i18n="cert_remarks">Character Remarks</label>
+                                <input type="text" id="cert_remarks" value="Excellent">
+                            </div>
+                            <div class="form-group">
+                                <label data-i18n="date_issue">Date of Issue</label>
+                                <input type="date" id="cert_date">
+                            </div>
+                        </div>
+                        <div class="btn-group" style="justify-content:flex-start;">
+                            <button id="btn-generate-cert" class="btn-primary" style="width:auto;"
+                                data-i18n="issue_cert">Issue Certificate</button>
+                            <button id="btn-print-cert" class="btn-secondary" data-i18n="print">Print</button>
+                            <button id="btn-pdf-cert" class="btn-secondary" data-i18n="download_pdf">PDF</button>
+                        </div>
+                    </div>
+
+                    <div class="print-container hidden" id="cert-view">
+                        <div id="printable-cert"
+                            style="padding:40px; border:5px double var(--primary-blue); background:#fff;">
+                            <div class="cert-header">
+                                <h1 data-i18n="school_name" style="font-size:2rem;">Excel Public School</h1>
+                                <p data-i18n="tagline">Education for All</p>
+                                <h2 style="margin-top:20px; text-decoration:underline;">SCHOOL LEAVING CERTIFICATE</h2>
+                            </div>
+                            <div style="line-height:2.5; font-size:1.1rem; margin-top:30px;">
+                                <p>This is to certify that Mr./Miss <strong id="c_name"
+                                        style="border-bottom:1px dotted #333; display:inline-block; min-width:200px;">________</strong>
+                                    son/daughter of <strong id="c_father"
+                                        style="border-bottom:1px dotted #333; display:inline-block; min-width:200px;">________</strong>
+                                    was a bona fide student of this school.</p>
+                                <p>He/She left the school on <strong id="c_date"
+                                        style="border-bottom:1px dotted #333; display:inline-block; min-width:150px;">________</strong>.
+                                </p>
+                                <p>Reason for leaving: <strong id="c_reason"
+                                        style="border-bottom:1px dotted #333; display:inline-block; min-width:200px;">________</strong>.
+                                </p>
+                                <p>His/Her character while in school was <strong id="c_remark"
+                                        style="border-bottom:1px dotted #333; display:inline-block; min-width:150px;">________</strong>.
+                                </p>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; margin-top:60px;">
+                                <div
+                                    style="border-top:1px solid #000; padding-top:5px; width:150px; text-align:center;">
+                                    Clerk</div>
+                                <div
+                                    style="border-top:1px solid #000; padding-top:5px; width:150px; text-align:center; font-weight:bold;">
+                                    Principal Signature</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Student Attendance -->
+                <section id="student_att" class="view-section hidden fade-in">
+                    <div class="card no-print">
+                        <div class="card-header">
+                            <h2 data-i18n="student_att">Student Attendance</h2>
+                            <div style="display:flex; gap:10px;">
+                                <input type="date" id="att_date" class="form-control">
+                                <select id="att_class">
+                                    <option value="ECE">ECE</option>
+                                    <option value="Kachi">Kachi</option>
+                                    <option value="1">Class 1</option>
+                                    <option value="2">Class 2</option>
+                                    <option value="3">Class 3</option>
+                                    <option value="4">Class 4</option>
+                                    <option value="5">Class 5</option>
+                                    <option value="6">Class 6</option>
+                                    <option value="7">Class 7</option>
+                                    <option value="8">Class 8</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="btn-group" style="justify-content:flex-start; margin-bottom:15px;">
+                            <button class="btn-primary" style="width:auto;" id="btn-load-att">Load Students</button>
+                            <button class="btn-primary" style="width:auto;" id="save-att" data-i18n="save">Save
+                                Attendance</button>
+                            <button class="btn-secondary" id="btn-pdf-student-att" data-i18n="download_pdf">Download
+                                PDF</button>
+                        </div>
+                    </div>
+
+                    <div class="card" id="printable-student-att">
+                        <div class="cert-header" style="text-align: center; margin-bottom: 20px;">
+                            <h2 data-i18n="school_name" style="font-size: 1.8rem;">Excel Public School</h2>
+                            <h3 data-i18n="student_att" style="margin-top: 5px;">Student Attendance</h3>
+                            <p style="margin-top: 10px; color: var(--text-muted);">Date: <span
+                                    id="print_att_date"></span> | Class: <span id="print_att_class"></span></p>
+                        </div>
+                        <div class="table-responsive">
+                            <table id="att-table" style="border: 1px solid var(--border-color);">
+                                <thead>
+                                    <tr style="background-color: var(--light-blue);">
+                                        <th data-i18n="roll_number" style="border: 1px solid var(--border-color);">Roll
+                                            No</th>
+                                        <th data-i18n="student_name" style="border: 1px solid var(--border-color);">Name
+                                        </th>
+                                        <th style="border: 1px solid var(--border-color);">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="att-table-body">
+                                    <!-- Dynamic rows -->
+                                    <tr>
+                                        <td colspan="3" style="text-align:center; padding: 20px;">Select date & class to
+                                            load students</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Other sections skipped intentionally to keep things manageable, but basic placeholders added -->
+                <!-- Teacher Attendance -->
+                <section id="teacher_att" class="view-section hidden fade-in">
+                    <div class="card no-print">
+                        <div class="card-header">
+                            <h2 data-i18n="teacher_att">Teacher Attendance (Two-Time)</h2>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Teacher Name</label>
+                                <input type="text" id="t_name_check" placeholder="Enter Teacher Name">
+                            </div>
+                        </div>
+                        <div class="btn-group" style="justify-content:flex-start; margin-top:15px; margin-bottom:15px;">
+                            <button class="btn-primary" id="btn-t-in" data-i18n="morning_in">Morning Check-in</button>
+                            <button class="btn-secondary" id="btn-t-out" data-i18n="afternoon_out">Afternoon
+                                Check-out</button>
+                            <button class="btn-secondary" id="btn-pdf-teacher-att" data-i18n="download_pdf">Download
+                                PDF</button>
+                        </div>
+                    </div>
+
+                    <div class="card" id="printable-teacher-att">
+                        <div class="cert-header" style="text-align: center; margin-bottom: 20px;">
+                            <h2 data-i18n="school_name" style="font-size: 1.8rem;">Excel Public School</h2>
+                            <h3 data-i18n="teacher_att" style="margin-top: 5px;">Teacher Attendance</h3>
+                            <p style="margin-top: 10px; color: var(--text-muted);">Date: <span
+                                    id="print_t_att_date"></span></p>
+                        </div>
+                        <div class="table-responsive">
+                            <table id="teacher-att-table" style="border: 1px solid var(--border-color);">
+                                <thead>
+                                    <tr style="background-color: var(--light-blue);">
+                                        <th style="border: 1px solid var(--border-color);">Teacher Name</th>
+                                        <th data-i18n="morning_in" style="border: 1px solid var(--border-color);">
+                                            Morning Check-in</th>
+                                        <th data-i18n="afternoon_out" style="border: 1px solid var(--border-color);">
+                                            Afternoon Check-out</th>
+                                        <th style="border: 1px solid var(--border-color);">Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="t-att-table-body">
+                                    <!-- Dynamic rows -->
+                                    <tr>
+                                        <td colspan="4" style="text-align:center; padding: 20px;">No records today</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="result_manage" class="view-section hidden fade-in">
+                    <div class="card no-print">
+                        <div class="card-header">
+                            <h2 data-i18n="result_manage">Result Management</h2>
+                        </div>
+                        <form id="result-form" class="form-grid" style="margin-bottom: 2rem;">
+                            <div class="form-group">
+                                <label>Select Student</label>
+                                <select id="res_student_select" required></select>
+                            </div>
+                            <div class="form-group">
+                                <label>Exam Type</label>
+                                <select id="res_exam_type" required>
+                                    <option value="First Term">First Term</option>
+                                    <option value="Mid Term">Mid Term</option>
+                                    <option value="Final Term">Final Term</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Math Marks (out of 100)</label>
+                                <input type="number" id="res_math" min="0" max="100" required>
+                            </div>
+                            <div class="form-group">
+                                <label>English Marks (out of 100)</label>
+                                <input type="number" id="res_eng" min="0" max="100" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Science Marks (out of 100)</label>
+                                <input type="number" id="res_sci" min="0" max="100" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Urdu Marks (out of 100)</label>
+                                <input type="number" id="res_urdu" min="0" max="100" required>
+                            </div>
+                            <div class="btn-group" style="grid-column: 1 / -1; justify-content: flex-start;">
+                                <button type="submit" class="btn-primary" style="width: auto;"><ion-icon
+                                        name="save-outline"></ion-icon> Save Result</button>
+                                <button type="button" class="btn-secondary" id="btn-print-result"><ion-icon
+                                        name="print-outline"></ion-icon> Print Report Card</button>
+                                <button type="button" class="btn-secondary" id="btn-pdf-result"
+                                    data-i18n="download_pdf">Download PDF</button>
+                            </div>
+                        </form>
+
+                        <div class="table-responsive">
+                            <table id="result-table">
+                                <thead>
+                                    <tr>
+                                        <th>Roll No</th>
+                                        <th>Student Name</th>
+                                        <th>Exam Type</th>
+                                        <th>Total</th>
+                                        <th>Obtained</th>
+                                        <th>Percentage</th>
+                                        <th>Grade</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="result-table-body">
+                                    <tr>
+                                        <td colspan="8" style="text-align: center; padding: 20px;">No results found</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="print-container hidden" id="result-view">
+                        <div id="printable-result"
+                            style="padding:40px; border:5px double var(--primary-blue); background:#fff; width:100%;">
+                            <div class="cert-header">
+                                <h1 data-i18n="school_name" style="font-size:2rem;">Excel Public School</h1>
+                                <p data-i18n="tagline">Education for All</p>
+                                <h2 style="margin-top:20px; text-decoration:underline;">STUDENT REPORT CARD</h2>
+                            </div>
+                            <div
+                                style="display:flex; justify-content:space-between; margin-top:20px; font-size:1.1rem; border-bottom:1px solid #ccc; padding-bottom:15px;">
+                                <div>
+                                    <p><strong>Name:</strong> <span id="pr_name"></span></p>
+                                    <p><strong>Father's Name:</strong> <span id="pr_father"></span></p>
+                                </div>
+                                <div style="text-align:right;">
+                                    <p><strong>Class:</strong> <span id="pr_class"></span></p>
+                                    <p><strong>Roll No:</strong> <span id="pr_roll"></span></p>
+                                    <p><strong>Exam:</strong> <span id="pr_exam"></span></p>
+                                </div>
+                            </div>
+                            <table
+                                style="width:100%; margin-top:30px; border:1px solid #000; border-collapse:collapse; text-align:center;">
+                                <thead>
+                                    <tr style="background:#f1f5f9;">
+                                        <th style="border:1px solid #000; padding:10px;">Subject</th>
+                                        <th style="border:1px solid #000; padding:10px;">Total Marks</th>
+                                        <th style="border:1px solid #000; padding:10px;">Obtained Marks</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="border:1px solid #000; padding:10px;">Mathematics</td>
+                                        <td style="border:1px solid #000; padding:10px;">100</td>
+                                        <td style="border:1px solid #000; padding:10px;" id="pr_math"></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border:1px solid #000; padding:10px;">English</td>
+                                        <td style="border:1px solid #000; padding:10px;">100</td>
+                                        <td style="border:1px solid #000; padding:10px;" id="pr_eng"></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border:1px solid #000; padding:10px;">Science</td>
+                                        <td style="border:1px solid #000; padding:10px;">100</td>
+                                        <td style="border:1px solid #000; padding:10px;" id="pr_sci"></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border:1px solid #000; padding:10px;">Urdu</td>
+                                        <td style="border:1px solid #000; padding:10px;">100</td>
+                                        <td style="border:1px solid #000; padding:10px;" id="pr_urdu"></td>
+                                    </tr>
+                                    <tr style="font-weight:bold; background:#e0f2fe;">
+                                        <td style="border:1px solid #000; padding:10px; text-align:right;">Grand Total:
+                                        </td>
+                                        <td style="border:1px solid #000; padding:10px;">400</td>
+                                        <td style="border:1px solid #000; padding:10px;" id="pr_obtained"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div
+                                style="display:flex; justify-content:space-around; margin-top:30px; font-size:1.2rem; font-weight:bold;">
+                                <p>Percentage: <span id="pr_percent"></span>%</p>
+                                <p>Grade: <span id="pr_grade" style="color:var(--primary-blue);"></span></p>
+                                <p>Status: <span id="pr_status"></span></p>
+                            </div>
+
+                            <div style="display:flex; justify-content:space-between; margin-top:80px;">
+                                <div
+                                    style="border-top:1px solid #000; padding-top:5px; width:200px; text-align:center;">
+                                    Class Teacher Signature</div>
+                                <div
+                                    style="border-top:1px solid #000; padding-top:5px; width:200px; text-align:center; font-weight:bold;">
+                                    Principal Signature</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section id="teacher_manage" class="view-section hidden fade-in">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 data-i18n="teacher_manage">Teacher Data Upload</h2>
+                        </div>
+                        <form id="teacher-upload-form" class="form-grid" style="margin-bottom: 2rem;">
+                            <div class="form-group">
+                                <label>Select Teacher</label>
+                                <select id="teacher_select" required>
+                                    <option value="" disabled selected>Select a Teacher...</option>
+                                    <option value="Kaleem Ullah">1. Kaleem Ullah</option>
+                                    <option value="Anayat Ullah">2. Anayat Ullah</option>
+                                    <option value="Jumma">3. Jumma</option>
+                                    <option value="Bahar Khan">4. Bahar Khan</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Document Title / Description</label>
+                                <input type="text" id="t_doc_title" placeholder="e.g. Syllabus, Notes, Result..."
+                                    required>
+                            </div>
+                            <div class="form-group" style="grid-column: 1 / -1;">
+                                <label>Select File</label>
+                                <input type="file" id="t_doc_file" required style="padding: 10px; background: #f8fafc;">
+                            </div>
+                            <div class="btn-group" style="grid-column: 1 / -1; justify-content: flex-start;">
+                                <button type="submit" class="btn-primary" style="width: auto;"><ion-icon
+                                        name="cloud-upload-outline"></ion-icon> Upload Data</button>
+                            </div>
+                        </form>
+
+                        <div class="table-responsive">
+                            <table id="teacher-data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Teacher Name</th>
+                                        <th>Document Title</th>
+                                        <th>File Name</th>
+                                        <th>Upload Date</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="teacher-data-body">
+                                    <!-- Dynamic rows -->
+                                    <tr>
+                                        <td colspan="5" style="text-align: center; padding: 20px;">No documents uploaded
+                                            yet</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                <section id="document_record" class="view-section hidden fade-in">
+                    <div class="card">
+                        <h2 data-i18n="document_record">Document Record System</h2><button class="btn-primary"
+                            style="width:auto; margin-top:20px;" data-i18n="upload_doc">Upload Document</button>
+                    </div>
+                </section>
+                <section id="reports" class="view-section hidden fade-in">
+                    <div class="card">
+                        <h2 data-i18n="reports">Reports</h2><button class="btn-secondary" style="margin-top:20px;"
+                            data-i18n="download_pdf">Download Report PDF</button>
+                    </div>
+                </section>
+                <section id="backup_system" class="view-section hidden fade-in">
+                    <div class="card">
+                        <h2 data-i18n="backup_system">Backup System</h2>
+                        <div style="display:flex; gap:15px; margin-top:20px;">
+                            <button class="btn-primary" id="btn-export" data-i18n="export_db">Export Full
+                                Database</button>
+                            <button class="btn-secondary" id="btn-import" data-i18n="import_db">Import Database</button>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Translations & App Logic -->
+    <script src="js/translations.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
